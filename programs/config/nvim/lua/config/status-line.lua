@@ -41,10 +41,10 @@ local function git()
     local removed   = (diff_info.delete or 0) > 0 and (" -" .. diff_info.delete) or ""
 
     return table.concat({
-        "[ ", -- branch icon
+        " ",
         head,
         added, changed, removed,
-        "]",
+        " "
     })
 end
 
@@ -70,19 +70,22 @@ local function diagnostics()
         return ""
     end
 
-    return " [" .. table.concat(parts, " ") .. "]"
+    return table.concat(parts, " ")
 end
 
 Statusline = {}
 
 function Statusline:active()
     return table.concat {
+        " ",
         mode(),
-        "[%f] ",
+        "%f ",
+        "%m ",
         git(),
         diagnostics(),
         "%=",
-        "%y [%l:%c %P]"
+        "%y %P %l:%c",
+        " "
     }
 end
 
