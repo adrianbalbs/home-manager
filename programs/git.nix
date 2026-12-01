@@ -5,7 +5,7 @@
     settings = {
       user = {
         name = "Adrian Balbalosa";
-        email = "adrianbalbs@pm.me";
+        email = "adrian@balbalosa.com";
       };
       init = {
         defaultBranch = "main";
